@@ -1,0 +1,270 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="College Student Management System admin dashboard">
+  <title>Student Management System | Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#dashboard">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" aria-label="Student Management System home">
+        <span class="brand-mark" aria-hidden="true">SMS</span>
+        <span class="brand-name">Campus<span>Manage</span></span>
+      </a>
+
+      <p class="nav-heading">Workspace</p>
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link is-active" href="#dashboard" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="#students">
+          <span class="nav-icon" aria-hidden="true">♧</span>
+          <span>Students</span>
+        </a>
+        <a class="nav-link" href="#add-student">
+          <span class="nav-icon" aria-hidden="true">＋</span>
+          <span>Add Student</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Academic year 2025–26</span>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-title">
+          <p class="eyebrow">Administration</p>
+          <h1>College Student Management</h1>
+        </div>
+        <div class="admin-profile" aria-label="Signed in as Alex Morgan, administrator">
+          <span class="avatar" aria-hidden="true">AM</span>
+          <span class="profile-copy">
+            <span class="profile-name">Alex Morgan</span>
+            <span class="profile-role">Administrator</span>
+          </span>
+        </div>
+      </header>
+
+      <main id="dashboard" class="dashboard-content">
+        <section class="welcome-section" aria-labelledby="welcome-heading">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h2 id="welcome-heading">Good morning, Alex</h2>
+            <p class="muted">Here’s what’s happening across your campus today.</p>
+          </div>
+          <a class="button button-primary" href="#add-student">＋ <span>Add student</span></a>
+        </section>
+
+        <section class="stats-grid" aria-label="Student statistics">
+          <article class="stat-card">
+            <div class="stat-card-top"><span class="stat-icon icon-blue" aria-hidden="true">♧</span><span class="stat-caption">All records</span></div>
+            <p class="stat-label">Total Students</p>
+            <p class="stat-value" id="total-students">—</p>
+            <p class="stat-note">Enrolled students</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-top"><span class="stat-icon icon-violet" aria-hidden="true">▦</span><span class="stat-caption">Academic units</span></div>
+            <p class="stat-label">Departments</p>
+            <p class="stat-value" id="department-count">—</p>
+            <p class="stat-note">Across the college</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-top"><span class="stat-icon icon-amber" aria-hidden="true">01</span><span class="stat-caption">Current intake</span></div>
+            <p class="stat-label">First Year Students</p>
+            <p class="stat-value" id="first-year-count">—</p>
+            <p class="stat-note">Students in year one</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-top"><span class="stat-icon icon-green" aria-hidden="true">02</span><span class="stat-caption">Continuing</span></div>
+            <p class="stat-label">Second Year Students</p>
+            <p class="stat-value" id="second-year-count">—</p>
+            <p class="stat-note">Students in year two</p>
+          </article>
+        </section>
+
+        <section id="students" class="panel student-panel" aria-labelledby="students-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Directory</p>
+              <h2 id="students-heading">Student Management</h2>
+              <p class="muted">Search and manage student records.</p>
+            </div>
+            <span class="record-count" id="student-result-count" aria-live="polite">Students</span>
+          </div>
+
+          <form id="student-filters" class="filter-bar" role="search" aria-label="Filter students">
+            <div class="search-control">
+              <label class="visually-hidden" for="student-search">Search by name or register number</label>
+              <span aria-hidden="true">⌕</span>
+              <input id="student-search" name="search" type="search" placeholder="Search name or register number…" autocomplete="off">
+            </div>
+            <div class="filter-control">
+              <label class="visually-hidden" for="department-filter">Filter by department</label>
+              <select id="department-filter" name="department">
+                <option value="">All departments</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Business Administration">Business Administration</option>
+                <option value="Mathematics">Mathematics</option>
+              </select>
+            </div>
+            <div class="filter-control">
+              <label class="visually-hidden" for="year-filter">Filter by year</label>
+              <select id="year-filter" name="year">
+                <option value="">All years</option>
+                <option value="1">First Year</option>
+                <option value="2">Second Year</option>
+                <option value="3">Third Year</option>
+                <option value="4">Fourth Year</option>
+              </select>
+            </div>
+            <button class="button button-secondary clear-filters" type="reset">Clear filters</button>
+          </form>
+
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Student records table. Scroll horizontally to view all columns.">
+            <table class="student-table">
+              <caption class="visually-hidden">Student directory with register number, contact, department, year, and available actions</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Register Number</th>
+                  <th scope="col">Full Name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Department</th>
+                  <th scope="col">Year</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span><span aria-hidden="true">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="student-table-body">
+                <tr class="empty-state-row">
+                  <td colspan="6">
+                    <div class="empty-state">
+                      <span class="empty-state-icon" aria-hidden="true">▤</span>
+                      <strong>No student records to display</strong>
+                      <span>Student records will appear here when available.</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="table-summary" aria-live="polite">Showing student records</span></div>
+        </section>
+
+        <section id="add-student" class="panel form-panel" aria-labelledby="form-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Student records</p>
+              <h2 id="form-heading">Add a Student</h2>
+              <p class="muted">Enter the student’s details below.</p>
+            </div>
+          </div>
+          <form id="student-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="register-number">Register Number <span aria-hidden="true">*</span></label>
+                <input id="register-number" name="registerNumber" type="text" aria-describedby="form-message" required maxlength="30" autocomplete="off" placeholder="e.g. CS2026001">
+              </div>
+              <div class="form-field">
+                <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+                <input id="full-name" name="fullName" type="text" aria-describedby="form-message" required maxlength="120" autocomplete="name" placeholder="Student’s full name">
+              </div>
+              <div class="form-field">
+                <label for="student-email">Email <span aria-hidden="true">*</span></label>
+                <input id="student-email" name="email" type="email" aria-describedby="form-message" required autocomplete="email" placeholder="name@example.edu">
+              </div>
+              <div class="form-field">
+                <label for="student-phone">Phone</label>
+                <input id="student-phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone number">
+              </div>
+              <div class="form-field">
+                <label for="student-gender">Gender</label>
+                <select id="student-gender" name="gender">
+                  <option value="">Select gender</option>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Non-binary">Non-binary</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="student-department">Department <span aria-hidden="true">*</span></label>
+                <select id="student-department" name="department" aria-describedby="form-message" required>
+                  <option value="">Select department</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Business Administration">Business Administration</option>
+                  <option value="Mathematics">Mathematics</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="student-year">Year <span aria-hidden="true">*</span></label>
+                <select id="student-year" name="year" aria-describedby="form-message" required>
+                  <option value="">Select year</option>
+                  <option value="1">First Year</option>
+                  <option value="2">Second Year</option>
+                  <option value="3">Third Year</option>
+                  <option value="4">Fourth Year</option>
+                </select>
+              </div>
+              <div class="form-field form-field-wide">
+                <label for="student-address">Address</label>
+                <textarea id="student-address" name="address" rows="3" autocomplete="street-address" placeholder="Street, city, and postal code"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <p class="form-help"><span aria-hidden="true">*</span> Required fields</p>
+              <button class="button button-primary" type="submit">Save student</button>
+            </div>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </main>
+
+      <footer class="page-footer"><span>College Student Management System</span><span>Academic year 2025–26</span></footer>
+      <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+
+  <dialog id="student-details-dialog" class="details-dialog" aria-labelledby="details-heading">
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow">Student profile</p>
+        <h2 id="details-heading">Student Details</h2>
+      </div>
+      <button class="icon-button" type="button" data-close-details aria-label="Close student details">×</button>
+    </div>
+    <div id="student-details-content" class="details-content" aria-live="polite">
+      <p class="muted">Select a student to view their details.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="button button-secondary" type="button" data-close-details>Close</button>
+    </div>
+  </dialog>
+  <dialog id="delete-confirm-dialog" class="confirm-dialog" aria-labelledby="delete-confirm-heading" aria-describedby="delete-confirm-message">
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow">Confirm action</p>
+        <h2 id="delete-confirm-heading">Delete student?</h2>
+      </div>
+      <button class="icon-button" type="button" data-cancel-delete aria-label="Cancel deletion">×</button>
+    </div>
+    <p id="delete-confirm-message" class="confirm-message">This student record will be permanently removed.</p>
+    <div class="dialog-actions">
+      <button class="button button-secondary" type="button" data-cancel-delete>Cancel</button>
+      <button id="confirm-delete-button" class="button button-danger" type="button">Delete student</button>
+    </div>
+  </dialog>
+</body>
+</html>
+
+
+
